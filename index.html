@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamHair - Premium Hair Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #663e3e;
+            --lightpink: #72555c;
+            --gold: #ad6e61;
+            --white: #FFF9FB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--white);
+            color: #555;
+            overflow-x: hidden;
+        }
+        
+        /* New Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background: rgba(255, 249, 251, 0.95);
+            box-shadow: 0 2px 20px rgba(102, 62, 62, 0.1);
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 10%;
+            background: rgba(255, 249, 251, 0.98);
+            box-shadow: 0 5px 25px rgba(102, 62, 62, 0.15);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--pink);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--pink);
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-cta {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(173, 110, 97, 0.3);
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(173, 110, 97, 0.4);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--pink);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--lightpink) 100%);
+            height: 110vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+        
+        .hero-content {
+            max-width: 50%;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(224, 191, 184, 0.6);
+        }
+        
+        .hero-image {
+            margin-top: 90px;
+            position: absolute;
+            right: 5%;
+            height: 80%;
+            animation: float 6s ease-in-out infinite;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Problems Section */
+        .problems {
+            padding: 100px 10%;
+            text-align: center;
+        }
+        
+        .problems h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 60px;
+        }
+        
+        .problem-cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            width: 280px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.2);
+            transition: all 0.4s;
+        }
+        
+        .card:hover {
+            transform: translateY(-15px);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .card h3 {
+            padding: 20px;
+            margin: 0;
+            font-size: 1.4rem;
+            color: #666;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 100px 10%;
+            background: linear-gradient(135deg, var(--white) 0%, var(--lightpink) 100%);
+            text-align: center;
+        }
+        
+        .products h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 60px;
+        }
+        
+        .product-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .product {
+            width: 220px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+        
+        .product:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+        
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        
+        .product h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+        
+        .price {
+            color: var(--pink);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        /* Order Form Section */
+        .order-form {
+            padding: 80px 10%;
+            background: var(--white);
+            text-align: center;
+        }
+        
+        .order-form h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 40px;
+        }
+        
+        .order-form form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .order-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--pink);
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .order-form select, 
+        .order-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .order-form button {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        
+        .order-form button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(173, 110, 97, 0.4);
+        }
+        
+        /* Transformations Section */
+        .transformations {
+            padding: 80px 10%;
+            text-align: center;
+        }
+        
+        .transformations h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 60px;
+        }
+        
+        .before-after-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .before-after {
+            width: 400px;
+        }
+        
+        .before-after-labels {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .before-after-labels div {
+            flex: 1;
+            color: var(--pink);
+            font-weight: bold;
+        }
+        
+        .before-label {
+            text-align: right;
+            padding-right: 10px;
+        }
+        
+        .after-label {
+            text-align: left;
+            padding-left: 10px;
+        }
+        
+        .image-comparison {
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .image-comparison img {
+            width: 50%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .transformation-desc {
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--pink);
+            color: white;
+            padding: 40px 10%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            width: 250px;
+            margin: 15px;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chatbot-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 25px rgba(255, 182, 193, 0.5);
+        }
+        
+        .chatbot-icon img {
+            width: 35px;
+            height: 35px;
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background: var(--pink);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .bot-message {
+            background: #f1f1f1;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: var(--pink);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+            margin-left: auto;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .chatbot-input button {
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 20px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                height: 100vh;
+                width: 100%;
+                flex-direction: column;
+                clip-path: circle(0px at 90% -10%);
+                -webkit-clip-path: circle(0px at 90% -10%);
+                background: rgba(255, 249, 251, 0.98);
+                top: 0;
+                left: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                transition: all 0.8s ease-out;
+                pointer-events: none;
+            }
+            
+            .nav-links.open {
+                clip-path: circle(1500px at 90% -10%);
+                -webkit-clip-path: circle(1500px at 90% -10%);
+                pointer-events: all;
+            }
+            
+            .nav-links li {
+                margin: 25px 0;
+                opacity: 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.4rem;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .hamburger.toggle .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .hamburger.toggle .line2 {
+                opacity: 0;
+            }
+            
+            .hamburger.toggle .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+            
+            @keyframes navLinkFade {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+            
+            .before-after {
+                width: 100%;
+            }
+            
+            .image-comparison img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- New Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">Glam<span>Hair</span></a>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#Progress">Progress</a></li>
+            <li><a href="#from">Orders</a></li>
+        </ul>
+        <button class="nav-cta">Shop Now</button>
+        <div class="hamburger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Revitalize Your Hair</h1>
+            <p>Expert care for every hair type with personalized solutions</p>
+            <button class="cta-button">Discover Your Routine</button>
+        </div>
+        <img src="asset/hair.jpg" alt="Woman with beautiful hair" class="hero-image">
+    </section>
+    
+    <!-- Hair Problems Section -->
+    <section class="problems">
+        <h2>Your Hair Concerns Solved</h2>
+        <div class="problem-cards">
+            <div class="card">
+                <img src="asset/dry.jpg" alt="Dry Hair">
+                <h3>Dry & Brittle Hair</h3>
+            </div>
+            <div class="card">
+                <img src="asset/freez.jpg" alt="Frizzy Hair">
+                <h3>Frizz Control</h3>
+            </div>
+            <div class="card">
+                <img src="asset/long.jpg" alt="Hair Growth">
+                <h3>Hair Growth</h3>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2>Our Luxe Collection</h2>
+        <div class="product-grid">
+            <div class="product">
+                <img src="asset/shampoo🌼.jpg" alt="Shampoo">
+                <h3>Hydrating Shampoo</h3>
+                <p class="price">$24.99</p>
+            </div>
+            <div class="product">
+                <img src="asset/condition.jpg" alt="Conditioner">
+                <h3>Repair Conditioner</h3>
+                <p class="price">$26.99</p>
+            </div>
+            <div class="product">
+                <img src="asset/serum.jpg" alt="Hair Serum">
+                <h3>Silk Serum</h3>
+                <p class="price">$32.99</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Order Form Section -->
+    <section class="order-form" id="from">
+        <h2>Place Your Order</h2>
+        <form>
+            <div>
+                <label>Select Product</label>
+                <select>
+                    <option>Hydrating Shampoo - $24.99</option>
+                    <option>Repair Conditioner - $26.99</option>
+                    <option>Silk Serum - $32.99</option>
+                </select>
+            </div>
+            <div>
+                <label>Quantity</label>
+                <input type="number" min="1" value="1">
+            </div>
+            <div>
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name">
+            </div>
+            <div>
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter your email">
+            </div>
+            <div>
+                <label>Shipping Address</label>
+                <input type="text" placeholder="Enter your address">
+            </div>
+            <button type="submit">Proceed to Checkout</button>
+        </form>
+    </section>
+    
+    <!-- Before/After Transformations Section -->
+    <section class="transformations" id="Progress">
+        <h2>Real Transformations</h2>
+        <div class="before-after-container">
+            <div class="before-after">
+                <div class="before-after-labels">
+                    <div class="before-label">Before</div>
+                    <div class="after-label">After</div>
+                </div>
+                <div class="image-comparison">
+                    <img src="asset/before.jpg" alt="Before treatment">
+                    <img src="asset/after.jpg" alt="After treatment">
+                </div>
+                <p class="transformation-desc">4 weeks using our Hydrating System</p>
+            </div>
+            <div class="before-after">
+                <div class="before-after-labels">
+                    <div class="before-label">Before</div>
+                    <div class="after-label">After</div>
+                </div>
+                <div class="image-comparison">
+                    <img src="asset/before2.jpg" alt="Before treatment">
+                    <img src="asset/after2.jpg" alt="After treatment">
+                </div>
+                <p class="transformation-desc">6 weeks using our Frizz Control System</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>GlamHair</h3>
+                <p>AI-powered hair care solutions for every hair type.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>Email: info@glamhair.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <p>&copy; 2023 GlamHair. All rights reserved.</p>
+    </footer>
+    
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                GlamHair Assistant
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <!-- Messages will appear here -->
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Ask about your hair...">
+                <button id="sendButton">Send</button>
+            </div>
+        </div>
+        <div class="chatbot-icon" id="chatbotIcon">
+            <img src="https://cdn-icons-png.flaticon.com/512/2593/2593770.png" alt="Chat Icon">
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinksItems = document.querySelectorAll('.nav-links li');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            hamburger.classList.toggle('toggle');
+            
+            // Animate links
+            navLinksItems.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+        });
+
+        // Chatbot functionality
+        const chatbotIcon = document.getElementById('chatbotIcon');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendButton = document.getElementById('sendButton');
+        
+        // Toggle chatbot window
+        chatbotIcon.addEventListener('click', function() {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+            if (chatbotWindow.style.display === 'flex' && chatMessages.children.length === 0) {
+                addBotMessage("Hi there! I'm GlamHair Assistant. What hair concern can I help you with today?");
+            }
+        });
+        
+        // Send message function
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (message) {
+                addUserMessage(message);
+                userInput.value = '';
+                setTimeout(() => {
+                    respondToMessage(message);
+                }, 500);
+            }
+        }
+        
+        // Send message on button click or enter key
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Add user message to chat
+        function addUserMessage(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user-message';
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Add bot message to chat
+        function addBotMessage(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Bot responses
+        function respondToMessage(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('dry') || lowerMessage.includes('rough')) {
+                addBotMessage("For dry hair, I recommend:\n1. Use our Hydrating Shampoo ($24.99)\n2. Apply the Repair Conditioner ($26.99)\n3. Weekly hair masks with argan oil");
+            } 
+            else if (lowerMessage.includes('frizz') || lowerMessage.includes('frizzy')) {
+                addBotMessage("To control frizz:\n1. Try our Silk Serum ($32.99)\n2. Use a microfiber towel\n3. Avoid heat styling when possible");
+            }
+            else if (lowerMessage.includes('fall') || lowerMessage.includes('loss')) {
+                addBotMessage("For hair fall:\n1. Our Growth Shampoo helps strengthen roots\n2. Massage scalp with rosemary oil\n3. Eat protein-rich foods");
+            }
+            else if (lowerMessage.includes('dandruff') || lowerMessage.includes('flakes')) {
+                addBotMessage("For dandruff:\n1. Use anti-dandruff shampoo 2-3 times weekly\n2. Apply tea tree oil diluted with coconut oil\n3. Stay hydrated");
+            }
+            else if (lowerMessage.includes('product') || lowerMessage.includes('buy')) {
+                addBotMessage("Our top products are:\n1. Hydrating Shampoo ($24.99)\n2. Repair Conditioner ($26.99)\n3. Silk Serum ($32.99)\nWould you like to see more details?");
+            }
+            else {
+                addBotMessage("I can help with:\n- Dry hair solutions\n- Frizz control\n- Hair growth tips\n- Product recommendations\nWhat's your main concern?");
+            }
+        }
+    </script>
+</body>
+</html>
